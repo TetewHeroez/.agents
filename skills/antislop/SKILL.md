@@ -1,6 +1,6 @@
 ---
 name: antislop
-description: "Anti Slop: Rules for AI Coding Agents. Use when a task generates, edits, or reviews UI, web pages, user-facing copy, or code comments. Not for backend, data, infrastructure, or test-only work."
+description: "Core rulebook and Delivery Gate for the antislop system (during/after guardrail modes). Use ONLY when the user explicitly asks to run antislop, requests an antislop audit/gate, or invokes a paired antislop-* sub-skill (antislop-ui, antislop-human, antislop-layoutmobile, antislop-copywriting, antislop-code). Do NOT auto-trigger for general UI design/redesign (use impeccable or design-taste-frontend), general prose/copywriting (use stop-slop, humanizer, no-ai-slop, avoid-ai-writing, or taste-copywriting), or backend/data/infra/test work."
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 # antislop

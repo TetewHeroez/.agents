@@ -1,9 +1,12 @@
 ---
 name: taste-copywriting
 description: >-
-  Write or edit website and interface copy in ordinary language. Use for landing pages,
-  portfolios, product descriptions, navigation, buttons, forms, errors and dashboards.
-  Keep facts precise and match the reader's language. Works independently of the design skill.
+  Write or edit concise, factual website and interface microcopy in plain language:
+  3-second hero openings, navigation menus, 2-4 word button labels, forms, error messages,
+  dashboard labels, and pricing terms. Use when crafting or refining UI/UX text and
+  interface copy independently of design work. Do NOT use for essays, blog posts,
+  long-form prose editing (use stop-slop, no-ai-slop, humanizer, or avoid-ai-writing),
+  or antislop-gated marketing headline/social-proof audits (use antislop-copywriting with antislop).
 ---
 
 # Taste Copywriting

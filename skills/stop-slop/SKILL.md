@@ -1,8 +1,8 @@
 ---
 name: stop-slop
-description: Remove AI writing patterns from prose. Use when drafting, editing, or reviewing text to eliminate predictable AI tells.
+description: "Draft fresh prose from scratch or aggressively tighten long-form text with strict anti-slop style rules (zero adverbs, active voice, no em-dashes, varied rhythm) and a 1-10 quality score. Use when writing new essays, articles, or prose cleanly from zero, or when the user wants a ruthless prose trim and score. Do NOT use when the user wants to preserve a casual/personal voice or writing sample (use humanizer), wants minimal voice-keeping edits with a What changed log (use no-ai-slop), wants a detect-only or structural file audit (use avoid-ai-writing), or is writing UI microcopy (use taste-copywriting)."
 metadata:
-  trigger: Writing prose, editing drafts, reviewing content for AI patterns
+  trigger: Drafting fresh prose from scratch, aggressive prose tightening with 1-10 scoring
   author: Hardik Pandya (https://hvpandya.com)
 ---
 

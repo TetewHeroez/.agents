@@ -1,6 +1,6 @@
 ---
 name: antislop-ui
-description: "UI and visual skill for antislop. Use when building or editing any interface: color, layout, components, motion, and page performance. Load with the core."
+description: "Antislop visual-cliche and web-vitals sub-skill targeting AI UI defaults (generic blue-purple gradients, excessive glassmorphism, uniform pill radii, soft shadows, Core Web Vitals). Use ONLY together with the antislop core skill when explicitly running an antislop visual/UI pass. Do NOT replace general UI/UX design systems or audits (use impeccable) or greenfield art-directed site builds (use design-taste-frontend)."
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 # antislop-ui

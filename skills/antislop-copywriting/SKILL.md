@@ -1,6 +1,6 @@
 ---
 name: antislop-copywriting
-description: "Copy and text skill for antislop. Use when writing or editing prose: headlines, tone, CTAs, and anti-AI-writing patterns. Load with the core."
+description: "Antislop sub-skill for marketing headlines, value propositions, CTAs, and unverifiable social-proof claims. Use ONLY together with the antislop core skill when the user explicitly activates an antislop review/build on marketing or landing-page copy. Do NOT trigger standalone for general prose/essays (use stop-slop, humanizer, no-ai-slop, or avoid-ai-writing) or standalone UI microcopy like buttons and errors (use taste-copywriting)."
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 # antislop-copywriting

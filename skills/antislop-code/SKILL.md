@@ -1,6 +1,6 @@
 ---
 name: antislop-code
-description: "Code comment hygiene for AI coding agents: remove generic AI-slop comments, keep the valuable ones, never touch the code. Load with the core."
+description: "Antislop code-comment hygiene sub-skill that strips generic AI-slop comments (decorative separator banners, obvious line narrations, empty labels, vague TODOs) while keeping useful comments and never modifying executable code. Load together with the antislop core when asked to clean or audit source-code comments. Do NOT use for code refactoring, bug fixing, UI design, or prose editing."
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 # antislop-code

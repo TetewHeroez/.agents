@@ -1,6 +1,6 @@
 ---
 name: antislop-layoutmobile
-description: "Mobile layout skill for antislop. Use for layouts that reflow across screen sizes, phone to desktop: grids, overflow, tap targets. Load with the core."
+description: "Antislop responsive and mobile-reflow specialist sub-skill covering content-driven breakpoints, 3-state phone/tablet/desktop reflow, horizontal overflow prevention, and touch tap targets. Load together with the antislop core when specifically debugging or hardening responsive/mobile layouts. Do NOT use for color/typography systems, desktop-only styling, or full UI design (use impeccable or design-taste-frontend)."
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 # antislop-layoutmobile

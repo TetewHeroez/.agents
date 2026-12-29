@@ -1,10 +1,14 @@
 ---
 name: humanizer
 description: |
-  Rewrite AI-sounding text so it reads like the writer without changing what it says.
-  Use when editing or reviewing prose for AI tells: not-X-but-Y contrasts, one-line
-  closers, staged openers, forced triads, dashes everywhere, inflated claims, sales
-  language, stock AI words, bold labels, or filler.
+  Rewrite AI-sounding prose into natural, voice-preserving text while strictly protecting
+  meaning, direct quotations, citations, numbers, deadlines, humor, and casual register.
+  Use when the user supplies a personal writing sample to match, or explicitly needs a
+  full humanizing rewrite that preserves exact facts, quotes, and personality. Do NOT use
+  for detect-only pattern audits or file structure analysis (use avoid-ai-writing),
+  drafting fresh prose from scratch with strict no-adverb rules (use stop-slop), minimal
+  lightweight sharpening with a What changed list (use no-ai-slop), or website/UI
+  microcopy like buttons and forms (use taste-copywriting).
 license: MIT
 metadata:
   version: "5.0.2"

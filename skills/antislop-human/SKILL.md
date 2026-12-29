@@ -1,6 +1,6 @@
 ---
 name: antislop-human
-description: "Human and accessibility skill for antislop. Contrast, keyboard, focus, states, and interaction affordances for real people. Includes the contrast checker. Load with the core."
+description: "Antislop accessibility and WCAG specialist sub-skill covering computed color-contrast checks (contrast-check.py), text-over-photo scrims, keyboard navigation, focus states, and zoom/mobile exclusion fixes. Load together with the antislop core when auditing or fixing WCAG/contrast compliance. Do NOT use for general visual layout design (use impeccable or design-taste-frontend) or copywriting."
 allowed-tools: Bash(python *), Bash(python3 *), Read, Write, Edit, Glob, Grep
 ---
 # antislop-human

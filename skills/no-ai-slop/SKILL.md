@@ -1,6 +1,6 @@
 ---
 name: no-ai-slop
-description: Edit drafts into sharper, more human writing while preserving the writer's personal voice, or detect AI-slop patterns without rewriting. Use when the user wants a draft clearer, more direct, more opinionated, or less AI-sounding, or asks whether writing reads as AI.
+description: "Apply a minimal, sharp editorial pass to an existing opinion piece, newsletter, or article draft to make arguments clearer, concrete, and more direct (portability test, active verbs) while preserving personal edge, returning a What changed summary. Use when the user pastes an existing draft and wants light, targeted sharpening without losing their attitude. Do NOT use for drafting from scratch (use stop-slop), matching a user-supplied writing sample or protecting strict quotes/citations (use humanizer), running multi-pass file audits or detect-only/structure reports (use avoid-ai-writing), or writing UI/website microcopy (use taste-copywriting)."
 ---
 
 # No AI slop
