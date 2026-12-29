@@ -1,6 +1,6 @@
 ---
 name: no-ai-slop
-description: "Apply a minimal, sharp editorial pass to an existing opinion piece, newsletter, or article draft to make arguments clearer, concrete, and more direct (portability test, active verbs) while preserving personal edge, returning a What changed summary. Use when the user pastes an existing draft and wants light, targeted sharpening without losing their attitude. Do NOT use for drafting from scratch (use stop-slop), matching a user-supplied writing sample or protecting strict quotes/citations (use humanizer), running multi-pass file audits or detect-only/structure reports (use avoid-ai-writing), or writing UI/website microcopy (use taste-copywriting)."
+description: "Apply a minimal, sharp editorial pass to an existing opinion piece, newsletter, or article draft to make arguments clearer, concrete, and more direct (portability test, active verbs) while preserving personal edge, returning a What changed summary. Use when the user pastes an existing draft and wants light, targeted sharpening without losing their attitude. Do NOT use for drafting from scratch (use stop-slop), matching a user-supplied writing sample or protecting strict quotes/citations (use humanizer), running multi-pass file audits or detect-only/structure reports (use avoid-ai-writing), writing UI/website microcopy (use taste-copywriting), or conservative proofreading of theorem/equation-heavy LaTeX or math manuscripts (use proofread-math)."
 ---
 
 # No AI slop

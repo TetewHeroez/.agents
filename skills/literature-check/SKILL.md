@@ -1,7 +1,7 @@
 ---
 name: literature-check
 description: >-
-  Verify what an external mathematical source proves: exact theorem, hypotheses and version, citation, notation translation, source-dependent implication, attribution, or a bounded novelty claim; cache authenticated sources for reuse. Use when a proof relies on a named result, the user asks whether a claim is known, or to cache a source. Do not use to audit internal proof logic, attack an implication, format bibliographies, or insert citations into a manuscript.
+  Verify what an external mathematical source proves: exact theorem, hypotheses and version, citation, notation translation, source-dependent implication, attribution, or a bounded novelty claim; cache authenticated sources for reuse. Use when a proof relies on a named result, the user asks whether a claim is known, or to cache a source. Do not use to audit internal proof logic or attack an implication (use proof-audit), format or lint .bib bibliographies (use bibtex-hygiene), run bulk DOI/retraction existence checks on a reference list (use citation-verification), or insert citations into a manuscript.
 ---
 
 # Mathematical literature check

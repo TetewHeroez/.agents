@@ -1,6 +1,6 @@
 ---
 name: avoid-ai-writing
-description: "Run a systematic, catalog-backed audit or multi-pass edit-in-place on files to diagnose and remove AI writing patterns (AI-isms). Use when asked for a detect-only scan (flagging tells without rewriting), a structure audit of a document's skeleton, an explicit voice profile (casual / professional / technical / warm / blunt), or an iterate-to-convergence cleanup on longer files. Do NOT use for drafting new prose from scratch (use stop-slop), matching a user-supplied writing sample (use humanizer), quick single-paragraph sharpening (use no-ai-slop), or UI microcopy (use taste-copywriting)."
+description: "Run a systematic, catalog-backed audit or multi-pass edit-in-place on files to diagnose and remove AI writing patterns (AI-isms). Use when asked for a detect-only scan (flagging tells without rewriting), a structure audit of a document's skeleton, an explicit voice profile (casual / professional / technical / warm / blunt), or an iterate-to-convergence cleanup on longer files. Do NOT use for drafting new prose from scratch (use stop-slop), matching a user-supplied writing sample (use humanizer), quick single-paragraph sharpening (use no-ai-slop), UI microcopy (use taste-copywriting), or conservative proofreading of theorem/equation-heavy LaTeX or math manuscripts (use proofread-math)."
 version: 3.44.1
 license: MIT
 compatibility: Any AI coding assistant that supports agentskills.io SKILL.md format (Claude Code, Cursor, VS Code Copilot, Hermes Agent, OpenHands, etc.) or OpenClaw. No external tools or APIs required.

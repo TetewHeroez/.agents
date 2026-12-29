@@ -1,6 +1,7 @@
 ---
 name: bibtex-hygiene
-description: Clean, deduplicate and validate BibTeX/BibLaTeX bibliographies before submission. Use when a .bib file has duplicate keys or works, missing fields, broken DOIs, lost acronym capitalization (e.g. "bert" instead of "BERT"), inconsistent page dashes, arXiv preprints that now have published versions, or when LaTeX/biber emits bibliography warnings. Includes a zero-dependency linter and normalizer.
+description: >-
+  Clean, deduplicate and validate BibTeX/BibLaTeX bibliographies before submission. Use when a .bib file has duplicate keys or works, missing fields, malformed/broken DOIs, lost acronym capitalization (e.g. "bert" instead of "BERT"), inconsistent page dashes, arXiv preprints that now have published versions, or when LaTeX/biber emits bibliography warnings. Includes a zero-dependency linter and normalizer. Do NOT use to verify whether references actually exist, catch hallucinated/retracted citations via external APIs (use citation-verification), or verify mathematical theorems proved inside a source (use literature-check).
 license: MIT
 compatibility: Python 3.9+ standard library only. Works with BibTeX, BibLaTeX/biber and natbib projects.
 metadata:

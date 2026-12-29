@@ -1,6 +1,7 @@
 ---
 name: citation-verification
-description: Verify that every reference in a manuscript really exists and matches its metadata, catching hallucinated, corrupted, mismatched or retracted citations before submission. Use when checking a .bib file or reference list, after an AI assistant drafted citations, when a DOI may point to the wrong paper, when a paper may have been retracted, when a dataset or software DOI (Zenodo, DataCite) will not resolve, when adding missing DOIs, marking unverifiable references, checking whether one DOI is real, or before camera-ready. Queries Crossref, DataCite, OpenAlex and arXiv and flags Retraction Watch notices; zero dependencies.
+description: >-
+  Verify that every reference in a manuscript really exists and matches its metadata, catching hallucinated, corrupted, mismatched or retracted citations before submission. Use when checking a .bib file or reference list, after an AI assistant drafted citations, when a DOI may point to the wrong paper, when a paper may have been retracted, when a dataset or software DOI (Zenodo, DataCite) will not resolve, when adding missing DOIs, marking unverifiable references, checking whether one DOI is real, or before camera-ready. Queries Crossref, DataCite, OpenAlex and arXiv and flags Retraction Watch notices; zero dependencies. Do NOT use solely for local .bib syntax linting, key deduplication, acronym casing, or BibTeX formatting cleanup (use bibtex-hygiene), or for verifying exact mathematical theorems/hypotheses proved inside a source (use literature-check).
 license: MIT
 compatibility: Python 3.9+ standard library; needs network access to api.crossref.org, api.datacite.org, api.openalex.org and export.arxiv.org.
 metadata:

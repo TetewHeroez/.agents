@@ -7,8 +7,9 @@ description: |
   full humanizing rewrite that preserves exact facts, quotes, and personality. Do NOT use
   for detect-only pattern audits or file structure analysis (use avoid-ai-writing),
   drafting fresh prose from scratch with strict no-adverb rules (use stop-slop), minimal
-  lightweight sharpening with a What changed list (use no-ai-slop), or website/UI
-  microcopy like buttons and forms (use taste-copywriting).
+  lightweight sharpening with a What changed list (use no-ai-slop), website/UI
+  microcopy like buttons and forms (use taste-copywriting), or conservative proofreading of
+  theorem/equation-heavy LaTeX or math manuscripts (use proofread-math).
 license: MIT
 metadata:
   version: "5.0.2"
