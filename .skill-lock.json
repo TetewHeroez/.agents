@@ -22,6 +22,76 @@
     "antigravity"
   ],
   "skills": {
+    "antislop": {
+      "commit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41",
+      "installedAt": "2026-12-29T16:10:43.583Z",
+      "skillFolderHash": "010d4ab5471d33025aabd3ca3e900422f401f51d",
+      "skillPath": "skills/antislop/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-29T16:10:43.583Z"
+    },
+    "antislop-code": {
+      "commit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41",
+      "installedAt": "2026-12-29T16:10:43.583Z",
+      "skillFolderHash": "bd51304a95e58134f535e6eb50b1b9e4b6068166",
+      "skillPath": "skills/antislop-code/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-29T16:10:43.583Z"
+    },
+    "antislop-copywriting": {
+      "commit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41",
+      "installedAt": "2026-12-29T16:10:43.583Z",
+      "skillFolderHash": "a020b43fb507dda349685fbcc274b1db3631883b",
+      "skillPath": "skills/antislop-copywriting/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-29T16:10:43.583Z"
+    },
+    "antislop-human": {
+      "commit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41",
+      "installedAt": "2026-12-29T16:10:43.583Z",
+      "skillFolderHash": "08a9f449053e1a2eee512cdb164cf8cbb24d7671",
+      "skillPath": "skills/antislop-human/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-29T16:10:43.583Z"
+    },
+    "antislop-layoutmobile": {
+      "commit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41",
+      "installedAt": "2026-12-29T16:10:43.583Z",
+      "skillFolderHash": "aa55693281e02de07e5fa52c36a2f8af479403b1",
+      "skillPath": "skills/antislop-layoutmobile/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-29T16:10:43.583Z"
+    },
+    "antislop-pixel": {
+      "commit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41",
+      "installedAt": "2026-12-29T16:10:43.583Z",
+      "skillFolderHash": "29836ea944dbf401f2ad55d7b7fd5374da389613",
+      "skillPath": "skills/antislop-pixel/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-29T16:10:43.583Z"
+    },
+    "antislop-ui": {
+      "commit": "52d3fb00f8a7b66d34e0fdafd381920914e59c41",
+      "installedAt": "2026-12-29T16:10:43.583Z",
+      "skillFolderHash": "68c351ccb4eb5333344951e92e08ed78f7da924d",
+      "skillPath": "skills/antislop-ui/SKILL.md",
+      "source": "miqdadbadjuber/anti-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/miqdadbadjuber/anti-slop.git",
+      "updatedAt": "2026-12-29T16:10:43.583Z"
+    },
     "avoid-ai-writing": {
       "commit": "96380cb5ef7fa0440499fd3641347949b52defa7",
       "installedAt": "2026-12-29T14:36:25.109Z",
@@ -32,6 +102,17 @@
       "sourceUrl": "https://github.com/conorbronsdon/avoid-ai-writing.git",
       "updatedAt": "2026-12-29T14:36:25.109Z"
     },
+    "design-taste-frontend": {
+      "commit": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+      "installedAt": "2026-12-29T16:12:16.918Z",
+      "pluginName": "taste-skill",
+      "skillFolderHash": "de5b177299737cfe1239e655fc0f38251b01bd3e",
+      "skillPath": "skills/taste-skill/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
+      "updatedAt": "2026-12-29T16:12:16.918Z"
+    },
     "find-skills": {
       "installedAt": "2026-12-17T07:45:56.506Z",
       "skillFolderHash": "58cfe75d8ea41708ad2d4b8e8985e1c6358b3c68",
@@ -40,6 +121,48 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/vercel-labs/skills.git",
       "updatedAt": "2026-12-17T07:45:56.506Z"
+    },
+    "humanizer": {
+      "commit": "897c4c2d4ba6af94e842382c0a1df9fea419e121",
+      "installedAt": "2026-12-29T16:10:22.202Z",
+      "pluginName": "humanizer",
+      "skillFolderHash": "897c4c2d4ba6af94e842382c0a1df9fea419e121",
+      "skillPath": "SKILL.md",
+      "source": "blader/humanizer",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/blader/humanizer.git",
+      "updatedAt": "2026-12-29T16:10:22.202Z"
+    },
+    "impeccable": {
+      "commit": "98b3a9d307d5e2477bac5fba66b557c8728bf3ad",
+      "installedAt": "2026-12-29T16:11:05.770Z",
+      "skillFolderHash": "fe1b22891578774781b095d8efe097dd0562662f",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/pbakaus/impeccable.git",
+      "updatedAt": "2026-12-29T16:11:05.770Z"
+    },
+    "no-ai-slop": {
+      "commit": "000650b156983f5159695b441477f4e63b25dc85",
+      "installedAt": "2026-12-29T16:10:31.120Z",
+      "skillFolderHash": "3d8be37cd59f6601cbc33676ecaf5b42865daf63",
+      "skillPath": "skills/no-ai-slop/SKILL.md",
+      "source": "petergyang/no-ai-slop",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/petergyang/no-ai-slop.git",
+      "updatedAt": "2026-12-29T16:10:31.120Z"
+    },
+    "taste-copywriting": {
+      "commit": "033b4aa63209158a6a8dd90c8a20bc2e782efbca",
+      "installedAt": "2026-12-29T16:12:16.918Z",
+      "pluginName": "taste-skill",
+      "skillFolderHash": "0223012a47aa699cc7d97edeae5a1ce76165f476",
+      "skillPath": "skills/taste-copywriting/SKILL.md",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Leonxlnx/taste-skill.git",
+      "updatedAt": "2026-12-29T16:12:16.918Z"
     }
   },
   "version": 3
