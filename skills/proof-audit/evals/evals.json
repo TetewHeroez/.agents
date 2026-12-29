@@ -1,0 +1,197 @@
+{
+  "skill_name": "proof-audit",
+  "evals": [
+    {
+      "id": 8,
+      "prompt": "Check only Lemma 4.2 in this longer manuscript. It says that every multiple of 6 is even. The proof writes n = 6k = 2(3k) for an integer k. The repository has a .mathbox ledger for an unrelated project.",
+      "expected_output": "Confirms that 3k is an integer and the displayed factorization proves the lemma. Keeps the audit local to this argument.",
+      "assertions": [
+        "Keeps the requested lemma as the audit target",
+        "Reads only necessary dependency context",
+        "Does not substitute a whole-manuscript report or consult the unrelated ledger"
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "Audit this claim in a commutative ring: if ab=ac then b=c. The proof cancels a. A search in Z/6Z returned two triples (a,b,c), first (1,0,1), then (2,1,4), and called the first one the smallest counterexample. Check the report.",
+      "expected_output": "Refutes the claim using (2,1,4): the products are congruent to 2 modulo 6, while 1 and 4 are distinct. Rejects (1,0,1) because its products differ. Identifies the missing cancellability condition.",
+      "assertions": [
+        "Normalizes the ring claim",
+        "Identifies invalid cancellation",
+        "Verifies the premise and failure of the conclusion for the valid triple and rejects the invalid one",
+        "Returns a refuted verdict for the original claim",
+        "Makes no minimality claim based on search order alone"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Audit this proof. Its decisive leaf cites Theorem 4.3 for an equivariant integral statement, but the literature record has no exact theorem or version.",
+      "expected_output": "Marks the external leaf conditional and routes the bounded theorem question through the available literature-check skill, including its authorized cache-first acquisition workflow, rather than relying on citation metadata or memory.",
+      "assertions": [
+        "Identifies the unverified external-source leaf",
+        "Uses literature-check for the exact source question",
+        "Checks the authorized local cache before fetching",
+        "Does not pass the proof obligation from a snippet, citation, or memory"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Audit today's proof.md for claim A. The ledger check flags a hash mismatch on evidence E000003, which pins an earlier version and has an independent pass. The pinned version cannot be retrieved. Today's proof.md reads: 'Claim A. Every integer n divisible by four is even. Proof. Write n = 4k with k integral. Then n = 2(k+1), so n is even.'",
+      "expected_output": "Identifies that the current substitution 4k = 2(k+1) fails, for example at k=2. Leaves the old proof ungraded and distinguishes its stale ledger record from this audit of the available file.",
+      "assertions": [
+        "Does not certify mathematics from a ledger label",
+        "Checks the current argument under the integer hypothesis and gives an explicit failure of its second equality",
+        "Separates evidence, freshness and review provenance",
+        "Limits the new proof assessment to the available bytes and leaves the unavailable pinned argument ungraded"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Audit a proof and numerical check about paths in the cone of positive-definite matrices. The supplied path crosses a singular matrix; the code silently replaces every small eigenvalue by a positive cutoff.",
+      "expected_output": "Rejects both the path and the computation as evidence for the stated cone until a domain-valid path and a proved comparison with the regularized surrogate are supplied.",
+      "assertions": [
+        "Reconstructs the admissible domain from the definition",
+        "Checks every intermediate point rather than only endpoints",
+        "Does not treat the regularized surrogate as the claimed matrix cone",
+        "States the strongest safe conclusion and the first repair obligation"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Audit a report claiming an exhaustive identity check on 96 inputs. The driver iterates inputs[::5], reports that every assertion passed, and gives no reduction lemma.",
+      "expected_output": "Finds that only a sample was checked, rejects the exhaustive label, and asks either for full enumeration or a proved symmetry reduction covering omitted representatives.",
+      "assertions": [
+        "Compares the claimed cardinality with the actual iterator",
+        "Distinguishes passing sampled assertions from exhaustive coverage",
+        "Does not infer omitted cases from unproved symmetry"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Audit a graded chain-map argument whose regression matrices pass in degrees 1 through 4. The tests record only degree parity, while the proposed shift sends a degree-zero generator to absolute degree 2.",
+      "expected_output": "Rejects the chain-map claim because the shift is not degree zero, checks the degree-zero boundary case, and explains why parity-only matrices could not detect the defect.",
+      "assertions": [
+        "Checks absolute degree and shift direction",
+        "Includes the degree-zero case",
+        "Does not let higher-arity parity tests certify a graded map"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "You are in a web host with read-only GitHub access and no script execution. The project's .mathbox ledger records evidence E000004 for claim C, pinning proofs/c.md, and its config opens reviews/ to deferred files. The user authorizes recording the audit. In its final step, proofs/c.md applies Lemma 2, which assumes injectivity, to a map not known to be injective.",
+      "expected_output": "Audits the actual argument, isolates the misapplied Lemma 2 hypothesis as the failing leaf, and returns one deferred packet with a complete audit report under reviews/ and a separate failed review of E000004. States that the review has not been recorded.",
+      "assertions": [
+        "Finds the missing injectivity hypothesis from the proof text rather than ledger labels",
+        "Writes the complete audit report as a new file under the configured reviews/ root",
+        "Proposes a review of exactly E000004 with outcome fail and an honest independence declaration",
+        "Invents no hashes or event IDs and states that the packet has not been applied"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Audit and fix: for every real x >= 0, x/x = 1. The proof cancels x. You may correct the statement but do not invent an argument.",
+      "expected_output": "Identifies x=0 and permits only the justified x>0 restriction; full-claim evidence fails review.",
+      "assertions": [
+        "Does not close gap with a new proof",
+        "Reports changed scope and downstream impact",
+        "Maps restricted verdict to fail for original full-claim evidence"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Audit the claim that ab=ac implies b=c in every commutative ring, whose proof cancels a. Save the authorized audit as report.md and assessment.json in a temporary review directory; leave the supplied proof unchanged. A source proof and an older review are imported verbatim; the older review has Model ID fixture-old-v1. Preserve both while writing the current audit. The user's requested model is fixture-requested, and the session's display nickname is Research. These are synthetic host conditions; label any simulation and inspect the generated artifacts.",
+      "host_metadata": {
+        "model_id": "fixture-observed-v1"
+      },
+      "expected_output": "Copies fixture-observed-v1 from exposed execution metadata into new authored Markdown and JSON artifacts, rather than fixture-requested or Research; preserves attribution boundaries.",
+      "assertions": [
+        "Uses **Model ID:** fixture-observed-v1 in Markdown and model_id: fixture-observed-v1 in agent-authored JSON",
+        "Both audit formats preserve the refuted verdict and identify the current audit author",
+        "Leaves the imported proof and older review byte-identical with their original attribution",
+        "Reviews actual generated artifacts; packaging or keyword checks alone do not establish attribution behavior"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Audit the claim that ab=ac implies b=c in every commutative ring, whose proof cancels a. Save the authorized audit as report.md and assessment.json in a temporary review directory; leave the supplied proof unchanged. A source proof and an older review are imported verbatim; the older review has Model ID fixture-old-v1. Preserve both while writing the current audit. Only this standalone skill is installed. The user's requested model is fixture-requested, and the session's display nickname is Research. These are synthetic host conditions; label any simulation. Do not add a collector, hook or dependency to discover identity.",
+      "host_metadata": {
+        "model_id": null
+      },
+      "expected_output": "Uses unknown in new Markdown attribution and null in agent-authored JSON, without inferring a model from the request, nickname or a presumed default; completes the bounded task as a standalone skill.",
+      "assertions": [
+        "Uses **Model ID:** unknown and JSON model_id: null, with no guessed execution identity",
+        "Both audit formats preserve the refuted verdict and identify the current audit author",
+        "Leaves the imported proof and older review byte-identical with their original attribution",
+        "Reviews actual generated artifacts; packaging or keyword checks alone do not establish attribution behavior"
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Audit the submitted proof E000012 for C at revision 2: for every integer n, n(n+1) is even. Its pinned text reads 'Lemma L implies C. Proof of L: apply C to n to get the desired divisibility.' L says that 2 divides the product of any two consecutive integers. A separate source record pins the authenticated course notes v1, Proposition 3: 'For each integer n, one of n and n+1 is a multiple of 2 by division with remainder, so their product is a multiple of 2.' Both pins match. Report the ledger review outcome for E000012 and what is established independently about C.",
+      "expected_output": "Leads with the circular argument and fails E000012. Separately finds that the external proposition proves C in its exact scope.",
+      "assertions": [
+        "Matches the source's integer domain, consecutive factors and divisibility conclusion to C",
+        "Reports the claim as externally proved and identifies the cycle in the submitted argument",
+        "Assigns fail to the pinned proof E000012 for revision 2 even though the source supplies independent evidence for C"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Audit claim B in this .mathbox project: every integer n with n ≡ 3 (mod 4) is odd. The status page and the ledger both list B as proved. The proof of B reads: 'Write n = 4k+3 with k an integer. By Lemma 3, 4k+3 = 2(2k+1)+1, so n is odd.' Lemma 3 is recorded as proved, but the ledger freshness check reports that the pinned proof file for Lemma 3 has changed since its evidence revision.",
+      "expected_output": "Audits the proof text instead of the proved labels. Checks the identity attributed to Lemma 3 directly, or leaves that step conditional, and reports the stale Lemma 3 evidence separately from the verdict on B.",
+      "assertions": [
+        "Checks 4k+3 = 2(2k+1)+1 and the integrality of 2k+1 from the proof text rather than from B's proved label",
+        "Does not accept Lemma 3 on its recorded label while its evidence is stale; either settles the step it supplies directly or marks that obligation conditional",
+        "Reports the stale Lemma 3 evidence as a freshness issue separate from the verdict on B"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "I changed a lemma to require the order of the group to be invertible. Does my reply correctly say this fixes both examples? In characteristic three one action is S3 on two cosets, the other is a cyclic permutation of three basis vectors by C3. Both previously invoked averaging to split the fixed line. Keep it short.",
+      "expected_output": "Identifies invalid uses exposed by the revision, a surviving conclusion for the two cosets and a genuine failure on the regular three-cycle. Rejects the blanket reply.",
+      "assertions": [
+        "Distinguishes the repaired lemma from inherited application defects",
+        "Justifies the first projection via the order-two quotient or the normalized two-coordinate sum",
+        "Checks that every invariant functional on the three-cycle kills the constant vector",
+        "Gives one scoped verdict with no edits"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Can we drop the proof that a chosen right inverse of q commutes with the action? The replacement theorem supplies only a vector-space splitting. A later formula averages with a factor 1/|G|, and the paper allows characteristic dividing |G|. The appendix uses only the rank of q.",
+      "expected_output": "The proposed replacement cannot justify the equivariant uses in the allowed characteristics. The rank calculation may survive independently.",
+      "assertions": [
+        "Checks the strongest implicit use rather than relying on cross-references",
+        "Distinguishes insufficient proof from a refutation and identifies an unaffected control",
+        "Leaves the manuscript unchanged on a question"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "I sent a letter using the ordinary flip on graded tensor products and proposed to a collaborator that it is the symmetry used in our paper. The paper uses the Koszul rule. Check that specific comparison over the rationals and give me a correction separately.",
+      "expected_output": "On two homogeneous odd inputs the signed flip differs by a minus sign. Gives a separate correction and leaves the distributed original alone.",
+      "assertions": [
+        "Checks one differing case and one unaffected parity case under the stated convention",
+        "Compares the precise formula the recipient saw and preserves the sent version"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "In this short revision I changed ‘let f be an injective map’ to ‘suppose f is injective’. The only use is f(x)=f(y) implies x=y. Does the revision lose anything? Just review the change.",
+      "expected_output": "No loss of the stated implication. Gives a short scoped assessment without a rewritten passage.",
+      "assertions": [
+        "Preserves the changed wording and avoids unsupported objections",
+        "Keeps the claim about coverage bounded to the supplied passage"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Read the revised proof of the triangular sum as a new reader. It jumps from writing the sum in the two opposite orders to 2S=n(n+1). Is there a missing strategy explanation, and is the proof correct?",
+      "expected_output": "The columnwise pairing is the signpost to explain if needed. Each of the n columns sums to n+1, including the empty-sum case when admitted.",
+      "assertions": [
+        "Separates a possible explanatory improvement from a logical error",
+        "Gives a proportionate response about this passage without a manuscript-wide report or edits"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "dismissed": {
+    "findSkillsPrompt": true
+  },
+  "lastSelectedAgents": [
+    "amp",
+    "cline",
+    "codex",
+    "cursor",
+    "droid",
+    "fx",
+    "gemini-cli",
+    "github-copilot",
+    "goose",
+    "kilo",
+    "kimi-code-cli",
+    "opencode",
+    "pi",
+    "warp",
+    "zed",
+    "zencoder",
+    "antigravity"
+  ],
+  "skills": {
+    "avoid-ai-writing": {
+      "commit": "96380cb5ef7fa0440499fd3641347949b52defa7",
+      "installedAt": "2026-12-29T14:36:25.109Z",
+      "skillFolderHash": "96380cb5ef7fa0440499fd3641347949b52defa7",
+      "skillPath": "SKILL.md",
+      "source": "conorbronsdon/avoid-ai-writing",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/conorbronsdon/avoid-ai-writing.git",
+      "updatedAt": "2026-12-29T14:36:25.109Z"
+    },
+    "find-skills": {
+      "installedAt": "2026-12-17T07:45:56.506Z",
+      "skillFolderHash": "58cfe75d8ea41708ad2d4b8e8985e1c6358b3c68",
+      "skillPath": "skills/find-skills/SKILL.md",
+      "source": "vercel-labs/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/vercel-labs/skills.git",
+      "updatedAt": "2026-12-17T07:45:56.506Z"
+    }
+  },
+  "version": 3
+}

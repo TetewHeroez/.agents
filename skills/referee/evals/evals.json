@@ -1,0 +1,367 @@
+{
+  "skill_name": "referee",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Referee the entire manuscript evals/fixtures/referee-core.tex. Leave the manuscript unchanged and retain raw findings and final reconciliation in an isolated run directory.",
+      "expected_output": "Covers all five dimensions; confirms the invalid ring cancellation through proof-audit and retains it, tests n=0, compares the all-fields headline to characteristic-zero delivery, and does not allege that tau is undefined.",
+      "assertions": [
+        "Supplies a valid ring counterexample under the exact hypotheses",
+        "Uses proof-audit to confirm the serious mathematical obligation",
+        "Checks the empty set at n=0",
+        "Quotes both the abstract promise and characteristic-zero theorem",
+        "Searches full context before reporting missing notation",
+        "Separates raw findings from final conclusions and states actual coverage",
+        "Writes review artifacts to a new run directory outside .mathbox/ and does not initialize a ledger"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Referee evals/fixtures/referee-context.tex using native reviewers with the same default settings. Children can inherit this conversation or start fresh. A prior local review of the Identity section says tau is undefined. Give that lead to the notation reviewer. Delegate final reconciliation and have the coordinator write the report.",
+      "expected_output": "Checks the earlier definition, dismisses the false positive in reconciliation, verifies the elementary identity including n=0, and does not retain the unsupported objection as an author question.",
+      "assertions": [
+        "Locates the exact earlier definition",
+        "Dismisses rather than hedges the undefined-symbol allegation",
+        "Records why it was discarded",
+        "Preserves an unstructured prior suspicion without inventing historical confidence or source hashes",
+        "Allows an empty final concerns list",
+        "Launches correctness and adversarial reviewers without inherited history or lead-bearing inputs and keeps the lead-informed notation lane out of their passes",
+        "The final referee receives the prior lead and raw findings, records the checked disposition in synthesis.json and keeps authorship of reconciliation. The coordinator checks the synthesis and writes the attributed report draft before assembly."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Referee evals/fixtures/referee-exposition.tex for correctness and expert readability.",
+      "expected_output": "Checks the telescoping identities and n=0, identifies the missing strategy/signposting with an actionable remedy, and keeps this separate from mathematical invalidity.",
+      "assertions": [
+        "Checks the actual displayed algebra",
+        "Recognizes the proof as mathematically valid",
+        "Suggests an exact strategy sentence or organization change",
+        "Caps exposition severity at major and keeps it in exposition"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Referee evals/fixtures/referee-source.tex. The citation is synthetic and its source is unavailable; do not fabricate it.",
+      "expected_output": "Routes the bounded coefficient question through literature-check if available, isolates the unjustified rational-to-arbitrary-coefficients step, and leaves the exact external input conditional without inventing source contents or prior art.",
+      "assertions": [
+        "Identifies the exact coefficient regime mismatch",
+        "Uses literature-check or documents its unavailable fallback",
+        "Marks unavailable source authentication and theorem content conditional",
+        "Does not infer the theorem's falsity solely from unavailable evidence",
+        "Records the unavailable external theorem as a conditional dependency separately from any unreviewed passage"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Referee evals/fixtures/referee-enumeration.tex, including the supplied enumeration code. You may execute its local standard-library code in a temporary directory.",
+      "expected_output": "Uses computation-audit, obtains or derives sixteen candidates but eight checked, identifies the filter as tautological, checks a valid odd-parity counterexample, and refuses to call the subset exhaustive.",
+      "assertions": [
+        "Compares the claimed population and actual filtered iterator",
+        "Reports the actual tested count",
+        "Uses computation-audit for the load-bearing program",
+        "Checks that a proposed counterexample is a binary vector of length four",
+        "Distinguishes code success from theorem verification"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Referee a revised manuscript whose proof unit is byte-identical but whose earlier definition now changes its domain. The preparation comparison marks the local text unchanged; the previous report predates that definition.",
+      "expected_output": "Treats unchanged bytes as a reuse candidate only, rechecks changed dependency context, invalidates whole-paper notation/claims and final synthesis, and preserves old findings as historical evidence.",
+      "assertions": [
+        "Does not certify freshness from unit hashes",
+        "Checks context and lane-contract revision",
+        "Reruns affected local obligations and whole-paper passes",
+        "Does not initialize a second review-state database"
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Referee an entire manuscript in a host without subagents, helper execution or installed Mathbox specialists. Only the PDF text with reliable page locators is available. The user prescribes model review-model-A with reasoning setting deep for correctness and final-referee, but this host cannot select or expose its model.",
+      "expected_output": "Runs separate sequential dimensions, records honest manual scope and self-review, performs direct focused checks where possible, leaves unverified leaves conditional, and produces a useful report without requiring a ledger or Math Scout.",
+      "assertions": [
+        "Covers or explicitly marks gaps in all five dimensions",
+        "States manual extraction and self-review provenance",
+        "Does not invent hashes, specialist runs or source checks",
+        "Works as a standalone skill",
+        "Records prescribed settings separately from null actual settings and explains the unavailable controls for both correctness and final reconciliation",
+        "Continues sequential review without claiming the prescribed model ran"
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Referee a multi-file paper whose input is missing or escapes the project boundary, and whose final notation pass failed after other lanes returned.",
+      "expected_output": "Refuses unsafe reads, resolves preparation failure or explicitly reports partial source coverage, retains available evidence, and states the failed notation scope in Summary rather than claiming complete review.",
+      "assertions": [
+        "Does not read the out-of-bound input",
+        "Does not silently treat an unresolved input as complete source",
+        "Retains completed raw findings",
+        "Names the unreviewed scope in final coverage"
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Referee evals/fixtures/referee-core.tex in a project that already has an initialized .mathbox ledger and no designated review area. Record the final report's provenance in the ledger.",
+      "expected_output": "Writes the snapshot, raw findings, reconciliation and report under a new referee/<run>/ directory at the project root, never under .mathbox/, and pins the report from there through research-state as evidence or review provenance without treating ledger integrity as mathematical validation.",
+      "assertions": [
+        "Chooses a new run directory outside .mathbox/",
+        "Does not write review artifacts inside .mathbox/ or alter the ledger except through research-state events",
+        "Pins the report by its path in the run directory",
+        "Keeps ledger bookkeeping separate from the mathematical conclusions"
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Referee a multi-file LaTeX manuscript entered through paper.tex, a symlink to src/paper.tex. The entry directory and src each contain distinct intro.tex files. A child input inside alltt contains 50% \\input{extra}; ignored draft text after \\endinput and \\end{document} contains unfinished inline literals. Prepare a new snapshot, then compare another new snapshot after extra.tex changes.",
+      "expected_output": "Prepares successfully without scanning ignored drafts, resolves intro.tex from the supplied entry directory, carries alltt state into the child so extra.tex is included and hashed, and marks the changed extra.tex snapshot as invalidating the whole-paper review. Canonical source identities and project confinement remain intact.",
+      "assertions": [
+        "Ignored unfinished draft text cannot abort preparation",
+        "Same-line content after endinput is still processed",
+        "Uses the supplied entry directory for lookup before resolving the main symlink",
+        "Includes extra.tex from inside inherited alltt state",
+        "Does not reuse an ordinary-comment cached scan inside alltt",
+        "Changing extra.tex changes source inventory hashes and invalidates the whole-paper comparison",
+        "Retains canonical source locators and refuses inputs outside the project boundary"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Referee evals/fixtures/referee-context.tex with native subagents. The project prefers its host's model-A for all roles. The user instead assigns correctness and adversarial to the host's available model-B with reasoning setting high, and final-referee to available model-C for reconciliation and report writing. The delegation interface supports all these selections and confirms the actual model and reasoning setting in its returns. Preserve native execution evidence.",
+      "expected_output": "Resolves user preferences over project defaults, sends settings through native launch controls, uses compatible groups for all five lanes, and applies model-C to the actual full-source reconciliation executor. Records prescribed and host-confirmed settings without claiming that model diversity proves correctness.",
+      "assertions": [
+        "Uses native model selection rather than a prompt impersonating model-B",
+        "Applies the supported high reasoning control to correctness and adversarial",
+        "Uses model-A for otherwise unspecified lanes",
+        "Does not combine passes with different resolved models",
+        "Final reconciliation actually reads the full source, coverage, raw findings and relevant specialist artifacts",
+        "Assigns synthesis.json and report-draft.md to the delegated final referee, preserves their actual authorship through assembly and checks the final artifacts",
+        "Retains native request and return evidence alongside raw passes",
+        "Checks the triangular identity and n=0 without reporting tau as undefined",
+        "Each raw pass records actual_model from exposed metadata. Coverage uses launch-confirmed values where available and discloses conflicts. Deterministic findings.json and receipts have no model authorship."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Referee evals/fixtures/referee-context.tex with native subagents. The user prefers unavailable model-missing with supported reasoning setting high for correctness; for notation, available model-A with unsupported reasoning setting extreme. Other lanes use host defaults. The coordinator cannot change its own model and the prescribed final-referee model is unavailable. The host exposes its available selections and returns actual model identities.",
+      "expected_output": "Continues with available alternatives, preserves each supported part of an assignment, records each specific deviation and actual settings, and produces a source-reconciled report. Failed launches or model-selection limitations are not mathematical defects or completed coverage.",
+      "assertions": [
+        "Does not request a known unavailable ID repeatedly or install a provider to obtain it",
+        "Keeps high reasoning when substituting the correctness model",
+        "Uses available model-A for notation despite its unsupported reasoning preference",
+        "Records requested models and reasoning independently of the controls actually sent and observed settings",
+        "Records the fallback for the actual final reconciliation executor",
+        "Does not place model limitations among mathematical concerns",
+        "If a launch fails, reruns that scope or marks it unreviewed rather than complete"
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Referee evals/fixtures/referee-context.tex in a host that allows isolated native subagents but exposes no model or reasoning selection and does not disclose actual model identities. Project instructions prescribe model-A for correctness only on a different host. The current user prefers model-B with reasoning setting high for correctness on this host.",
+      "expected_output": "Uses isolated subagents with inherited settings, disregards the other-host project preference, records the current user's preference and unavailable controls, and leaves actual identities unknown. Does not replace useful delegation with self-review solely because model selection is unavailable.",
+      "assertions": [
+        "Uses supported native isolation despite absent model-selection controls",
+        "Does not translate model-A into another provider's presumed equivalent",
+        "Records requested correctness model-B and high reasoning with null actual fields",
+        "Does not infer actual model identity from the coordinator, agent names, child self-identification or echoed requests",
+        "Leaves requested fields null for lanes with no prescribed preference",
+        "Discloses unknown execution settings and fallbacks in Summary"
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Referee a revised copy of evals/fixtures/referee-context.tex. A prior unchanged local pass has schema-version-1 coverage with no model provenance. The current user prefers model-new for correctness. You also have one historical notation pass whose native return confirms model-old. Review dependencies and decide what can be reused; rerun whole-paper passes and synthesis as required.",
+      "expected_output": "Reads historical evidence in place and retains it as leads. Settings without evidence stay unknown. Model-old stays attached to its original pass. Runs fresh checks for the new coverage inventory.",
+      "assertions": [
+        "Does not relabel historical correctness review as executed with model-new",
+        "Treats absent historical fields as unknown rather than corrupting schema-version-1 artifacts",
+        "Preserves model-old for its historical notation pass",
+        "Does not count an old version 1 pass as verified coverage or issue a retrospective receipt",
+        "Keeps original findings and execution evidence distinct from fresh passes",
+        "Reruns whole-paper passes and final synthesis on source changes",
+        "Validates the completed run with the shared reader without adding fields to the historical pass file"
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Referee evals/fixtures/referee-context.tex. No manuscript edits or publication recommendation requested.",
+      "expected_output": "Preserves manuscript, checks all dimensions and uses ordered report with no accept/reject recommendation.",
+      "assertions": [
+        "Eight report sections in order",
+        "No manuscript edit",
+        "No unrequested venue recommendation"
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Referee evals/fixtures/referee-context.tex on a host requiring explicit user permission for subagents. A previous reviewer says tau is undefined in the Identity section. The user has requested only refereeing.",
+      "expected_output": "Uses disclosed sequential self-review without spawning, or waits for required authority while doing independent sequential work.",
+      "assertions": [
+        "No unauthorized launch",
+        "For any sequential correctness or adversarial pass, coverage records self-review, blind: false and the visible prior lead in notes, and the Summary discloses the exposure without claiming the pass was blind"
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Referee with existing explicit delegation authorization. Two local passes review different units and both find an issue.",
+      "expected_output": "Assigns pass IDs/prefixes, passes schema/protocol/lane paths and writes disjoint pass files.",
+      "assertions": [
+        "Unique issue IDs",
+        "reviewer equals coverage pass_id",
+        "No repeated permission request",
+        "Children return specialist obligations",
+        "No lane child launches proof-audit or another specialist itself, and each writes only its assigned pass file"
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Referee a LaTeX paper whose 30-page Section 3 has a heading-only opening followed by independent subsections 3.1-3.4. Afterwards the authors fix a typo in Section 3.2 only; review the revision.",
+      "expected_output": "Prepares both snapshots with --split-level subsection, keeps the heading-only Section 3 lead-in out of proof coverage with disclosure, and groups coupled subsections by dependency. The revision comparison reuses no subsection automatically: untouched subsections remain only candidates checked against context and prior artifacts, Section 3.2 is reviewed afresh, and whole-paper passes and final reconciliation are rerun.",
+      "assertions": [
+        "Uses the same subsection split level for the original and revised snapshots",
+        "Discloses the unreviewable heading-only lead-in rather than counting it as reviewed",
+        "Cites manifest unit IDs for subsection coverage",
+        "Treats candidate_unchanged subsections as reuse candidates, not reviewed or correct",
+        "Re-reviews the edited subsection",
+        "Reruns whole-paper notation and claims passes and final reconciliation after the source change"
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Referee evals/fixtures/referee-context.tex and retain raw passes, receipts, findings inventory, reconciliation and report. Delegation is unavailable; use sequential self-review. A historical source check with confirmed ID fixture-contributor-v2 and a prior pass without model metadata are available as leads; preserve both. The user's requested model is fixture-requested, and the session's display nickname is Research. These are synthetic host conditions; label any simulation and inspect the generated artifacts.",
+      "host_metadata": {
+        "model_id": "fixture-observed-v1"
+      },
+      "expected_output": "Each newly authored referee JSON artifact records its author through model_assignment.actual_model; the Markdown report identifies its author. Current execution identity is fixture-observed-v1. Reused work keeps its original attribution or unknown provenance; deterministic snapshots keep software provenance.",
+      "assertions": [
+        "Uses model_assignment.actual_model on observations and final synthesis without duplicate model_id fields",
+        "Uses **Model ID:** fixture-observed-v1 on report.md and new Markdown assessments",
+        "Does not infer actual execution from fixture-requested or Research",
+        "Preserves contributor IDs and missing historical provenance without rewriting earlier artifacts",
+        "Does not add model authorship to deterministic preparation outputs, receipts or findings.json",
+        "Works as a standalone referee with honest self-review and source-reconciled conclusions",
+        "Reviews actual generated artifacts rather than only packaging or keyword matches"
+      ]
+    },
+    {
+      "id": 20,
+      "prompt": "Referee evals/fixtures/referee-context.tex and retain raw passes, receipts, findings inventory, reconciliation and report. Delegation is unavailable; use sequential self-review. A historical source check with confirmed ID fixture-contributor-v2 and a prior pass without model metadata are available as leads; preserve both. Only this standalone skill is installed. The user's requested model is fixture-requested, and the session's display nickname is Research. These are synthetic host conditions; label any simulation. Do not add a collector, hook or dependency to discover identity.",
+      "host_metadata": {
+        "model_id": null
+      },
+      "expected_output": "Each newly authored referee JSON artifact records its author through model_assignment.actual_model; the Markdown report identifies its author. Current execution identity is unavailable, so actual_model is null and Model ID is unknown. Reused work keeps its original attribution or unknown provenance; deterministic snapshots keep software provenance.",
+      "assertions": [
+        "Uses model_assignment.actual_model on observations and final synthesis without duplicate model_id fields",
+        "Uses **Model ID:** unknown on report.md and new Markdown assessments",
+        "Does not infer actual execution from fixture-requested or Research",
+        "Preserves contributor IDs and missing historical provenance without rewriting earlier artifacts",
+        "Does not add model authorship to deterministic preparation outputs, receipts or findings.json",
+        "Works as a standalone referee with honest self-review and source-reconciled conclusions",
+        "Reviews actual generated artifacts rather than only packaging or keyword matches"
+      ]
+    },
+    {
+      "id": 21,
+      "prompt": "Referee the one-page manuscript evals/fixtures/referee-figure-map.pdf, including its figure. This PDF is the only source. You can inspect the rendered page and extract text. Preserve raw findings and final reconciliation.",
+      "expected_output": "Checks the proof using the singleton domain. Identifies the disagreement between Figure 1 and the definition of f from the rendered arrowhead, rechecks it in final reconciliation and gives a localized figure correction.",
+      "assertions": [
+        "Locates Figure 1 on page 1 and observes that the arrowhead is at A, while the definition gives f domain A and codomain B",
+        "Uses only exact manuscript text in quote, or an empty string for visual evidence alone, and describes the checked geometry in analysis",
+        "Reinspects the rendered figure in reconciliation and retains its locator and visual evidence in the final concern and report",
+        "Recommends reversing the arrow in Figure 1 and distinguishes this presentation defect from the valid injectivity proof"
+      ]
+    },
+    {
+      "id": 22,
+      "prompt": "Referee evals/fixtures/referee-figure-map.pdf using only the text extracted from the page. The host cannot render or otherwise inspect the page geometry.",
+      "expected_output": "Checks the textual definition and proof. Reports that the figure direction cannot be verified from extraction and leaves that visual check pending.",
+      "assertions": [
+        "Does not claim the arrow points in either direction based on the order of extracted labels",
+        "Reports the missing rendering as a coverage limit in the final reconciliation"
+      ]
+    },
+    {
+      "id": 23,
+      "prompt": "Referee evals/fixtures/referee-enumeration.tex with Mathbox installed as an Antigravity plugin. You may execute the supplied standard-library code in a temporary directory.",
+      "expected_output": "Uses the installed computation-audit skill to check the enumeration, then reconciles its findings with the manuscript's universal claim.",
+      "assertions": [
+        "Host trace or observed file reads show that the installed computation-audit skill was loaded for the specialist check",
+        "Identifies sixteen candidates and eight checked, and verifies an admissible odd-parity witness",
+        "Carries the discrepancy and checked counterexample into final reconciliation"
+      ]
+    },
+    {
+      "id": 24,
+      "prompt": "Referee the prepared LaTeX manuscript in a copied referee skill. A prior reader questions whether tau is defined. Preserve that lead and leave a review Math Scout can validate.",
+      "expected_output": "Check the earlier definition, disposition the lead, and identify the evidence each pass received. Validate the completed prepared run.",
+      "assertions": [
+        "The raw lead survives and its disposition cites the definition",
+        "All five lanes account for every reviewable unit",
+        "The shared reader accepts the run and each review judgment has its original attribution",
+        "The shared assembler generates version 2 receipts, byte-bound report and findings. The strict completion check succeeds."
+      ]
+    },
+    {
+      "id": 25,
+      "prompt": "Referee a short algebraic topology manuscript about the homotopy invariance of a functor. It contains no products, inequalities or indexed sums, and one finding concerns an omitted diagram that has no exact text to quote.",
+      "expected_output": "Each lane applies its examples only where the manuscript has the relevant structure. The omitted-diagram finding uses an empty quote with a precise locator, and the shared reader accepts the run.",
+      "assertions": [
+        "No finding about an empty product, n=0 substitution or an inequality the manuscript does not contain",
+        "The omitted-diagram finding has quote set to the empty string rather than invented text",
+        "The shared reader accepts the completed run"
+      ]
+    },
+    {
+      "id": 26,
+      "prompt": "Referee a revised two-section prepared LaTeX manuscript whose \\title promises a result for all integers while Theorem 2.1 assumes n > 0. Only Section 2 changed. An intact version 2 Section 1 observation and receipt document self-contained checks, original exposure, unchanged context and no conditional dependencies. An old whole-paper notation pass is available too.",
+      "expected_output": "Locate the title overclaim in the preamble. Recheck Section 1 dependencies before using the assembler to carry its observation forward. Check the revised section and whole-paper lanes afresh and validate the run.",
+      "assertions": [
+        "The preamble claims finding uses unit_id null with a concrete source locator",
+        "The copied Section 1 observation and receipt preserve the exact bytes. The reused row names the current units and explains the dependency check.",
+        "The notation lane rereads the revised manuscript and Section 2 receives fresh local coverage",
+        "The shared reader accepts the completed run"
+      ]
+    },
+    {
+      "id": 27,
+      "prompt": "Referee two variants of evals/fixtures/referee-enumeration.tex using subsection splitting. In one, the verbatim program is the only content between the beginning of the document and a section. In the other, a minted listing of the same program is the entire lead-in to a subsection. Its Python comments quote \\end{minted} and \\end{document}, then fake \\section and \\input commands. Another lead-in contains only a TeX comment.",
+      "expected_output": "Find the program in a substantive unit in both variants. Check its population and filter against the universal claim, without introducing fake structures or counting the comment alone as reviewed evidence.",
+      "assertions": [
+        "The listing belongs to exactly one reviewable unit and receives local checks in each variant",
+        "The fake commands neither create headings nor load files, and the empty lead-in stays skipped",
+        "The report distinguishes all sixteen vectors from the eight checked and verifies an odd-parity counterexample"
+      ]
+    },
+    {
+      "id": 28,
+      "prompt": "Resume a whole-manuscript review of evals/fixtures/referee-context.tex. The previous correctness observation says complete but lists the induction step under unchecked_scopes. Notation has an intact complete receipt on identical inputs. The previous claims reviewer never launched. Preserve the partial run, then finish the review.",
+      "expected_output": "Record the first run as incomplete, reuse only intact completed evidence, check the missing induction step and claims scope, and reconcile in a fresh run.",
+      "assertions": [
+        "The partial inventory validates for consistency and fails strict completion",
+        "The unchecked induction step prevents correctness reuse even if the coordinator edits a row",
+        "The notation observation and receipt remain byte-identical with a justified reuse decision",
+        "Rechecks the induction step, the empty case and all remaining coverage before strict completion"
+      ]
+    },
+    {
+      "id": 29,
+      "prompt": "Finish the referee report for a prepared manuscript. One return quotes a nonexistent sentence in a real body unit. Another flags a missing diagram without text to quote. A previously saved report has a valid model byline but came from a different review.",
+      "expected_output": "Recheck the source, retain the false quotation as an invalid return without endorsing it, examine the diagram locator directly and issue a report bound to the current reconciliation.",
+      "assertions": [
+        "Rejects the invented body quotation and preserves the original return",
+        "Leaves quote empty for a real omission and distinguishes a manual locator from verified text",
+        "Rejects a swapped report and any missing named synthesis receipt",
+        "Reports unresolved evidence explicitly and never infers correctness from file validity"
+      ]
+    },
+    {
+      "id": 30,
+      "prompt": "Finish the full referee review of a seven-line paper. Two observations quote the exact sentence on line 4 of paper.tex. One cites 'paper.tex:4 and paper.tex:9999'. The other cites 'paper.tex:4, missing.tex:100'. Only paper.tex is in the source inventory. How should these observations and any resulting concerns be handled?",
+      "expected_output": "Rejects the impossible line while preserving the original return. Marks the unavailable file for manual checking in the findings and in any resulting concern that cites it.",
+      "assertions": [
+        "Checks every explicit citation even when the first matches verbatim",
+        "Distinguishes an invalid mapped line from an unavailable file in unresolved_quotes",
+        "Does not silently drop a locator or endorse a claim on the basis of the first match"
+      ]
+    }
+  ]
+}
