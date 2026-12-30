@@ -11,6 +11,7 @@ Repositori pusat untuk menyimpan dan menyinkronkan *agent skills* lintas perangk
 │   └── descriptions.json
 ├── scripts/
 │   ├── install-external.ps1
+│   ├── sync-usage.ps1
 │   ├── sync_overrides.py
 │   ├── track_skill.py
 │   └── update-skills.ps1
@@ -118,6 +119,14 @@ Setiap perangkat hanya menulis ke filenya sendiri di `usage/<HOSTNAME>.jsonl` se
 python "$HOME\.agents\scripts\track_skill.py" log proof-audit --source antigravity
 python "$HOME\.agents\scripts\track_skill.py" report
 python "$HOME\.agents\scripts\track_skill.py" report --days 30
+```
+
+Untuk menyinkronkan log `usage/*.jsonl` (stage khusus `usage/*.jsonl`, commit, `fetch` + `rebase --autostash`, lalu push bila ada commit baru):
+
+```powershell
+& "$HOME\.agents\scripts\sync-usage.ps1" -DryRun
+& "$HOME\.agents\scripts\sync-usage.ps1"
+& "$HOME\.agents\scripts\sync-usage.ps1" -Device Laptop-HP -Quiet
 ```
 
 ### Sinkronisasi di Perangkat Baru
