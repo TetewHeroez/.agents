@@ -10,18 +10,21 @@ Repositori pusat untuk menyimpan dan menyinkronkan *agent skills* lintas perangk
 ├── overrides/
 │   └── descriptions.json
 ├── scripts/
+│   ├── install-external.ps1
 │   ├── sync_overrides.py
 │   ├── track_skill.py
 │   └── update-skills.ps1
 ├── usage/
 │   └── <DEVICE_NAME>.jsonl
+├── external-skills.json
 ├── .gitignore
 └── README.md
 ```
 
 * `skills/`: Seluruh skill global yang aktif melalui mekanisme *progressive disclosure*.
-* `overrides/descriptions.json`: Sumber kebenaran (*lock*) untuk `description` frontmatter kustom hasil disambiguasi agar tidak hilang saat update.
-* `scripts/`: Skrip utilitas zero-dependency (Python stdlib & PowerShell) untuk proteksi update dan pencatatan frekuensi pemakaian skill.
+* `external-skills.json`: Daftar manifest skill eksternal yang tidak di-commit ke Git (misalnya karena ukuran aset besar atau opsional) agar tetap bisa dipasang ulang secara terpusat di tiap perangkat.
+* `overrides/descriptions.json`: Sumber kebenaran (*lock*) untuk `description` frontmatter kustom hasil disambiguasi agar tidak hilang saat update atau install ulang.
+* `scripts/`: Skrip utilitas zero-dependency (Python stdlib & PowerShell) untuk instalasi skill eksternal, proteksi update, dan pencatatan frekuensi pemakaian skill.
 * `usage/`: Log pemakaian per perangkat (`<DEVICE_NAME>.jsonl`, append-only) agar sinkronisasi Git antar perangkat bebas *merge conflict*.
 * `.skill-lock.json`: File pelacakan lokal milik `npx skills` (diabaikan oleh Git melalui `.gitignore`).
 
@@ -78,6 +81,17 @@ Repositori pusat untuk menyimpan dan menyinkronkan *agent skills* lintas perangk
 
 ## Pemeliharaan & Utilitas
 
+### Pasang Skill Eksternal (Non-Vendored / `.gitignore`)
+Skill berukuran besar atau opsional dicatat di `external-skills.json` dan dipasang ulang per perangkat melalui skrip generik (otomatis memastikan entri `.gitignore` dan mengembalikan `description` dari `overrides/descriptions.json`):
+
+```powershell
+& "$HOME\.agents\scripts\install-external.ps1" -List
+& "$HOME\.agents\scripts\install-external.ps1"
+& "$HOME\.agents\scripts\install-external.ps1" -Name design-taste-frontend
+```
+
+Untuk menambahkan skill eksternal baru di masa depan, cukup tambahkan entri baru ke array `skills` di `external-skills.json` lalu jalankan `install-external.ps1`.
+
 ### Update Skill Tanpa Kehilangan Kustomisasi `description`
 Gunakan skrip wrapper berikut alih-alih menjalankan `npx skills update` sendirian:
 
@@ -109,6 +123,7 @@ python "$HOME\.agents\scripts\track_skill.py" report --days 30
 ### Sinkronisasi di Perangkat Baru
 ```powershell
 git clone <URL_REPO_GITHUB> "$HOME\.agents"
+& "$HOME\.agents\scripts\install-external.ps1"
 ```
 
 Jika folder `$HOME\.agents` sudah ada sebelumnya:
@@ -118,4 +133,5 @@ git init
 git remote add origin <URL_REPO_GITHUB>
 git fetch origin
 git checkout -f main
+& "$HOME\.agents\scripts\install-external.ps1"
 ```

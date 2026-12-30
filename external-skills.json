@@ -1,0 +1,11 @@
+{
+  "skills": [
+    {
+      "name": "design-taste-frontend",
+      "provider": "npx-skills",
+      "source": "Leonxlnx/taste-skill",
+      "skill": "design-taste-frontend",
+      "enabled": true
+    }
+  ]
+}
