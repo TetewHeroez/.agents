@@ -7,14 +7,25 @@ Repositori pusat untuk menyimpan dan menyinkronkan *agent skills* lintas perangk
 ```text
 .agents/
 ├── skills/
+├── overrides/
+│   └── descriptions.json
+├── scripts/
+│   ├── sync_overrides.py
+│   ├── track_skill.py
+│   └── update-skills.ps1
+├── usage/
+│   └── <DEVICE_NAME>.jsonl
 ├── .gitignore
 └── README.md
 ```
 
-* `skills/`: Seluruh skill global yang aktif melalui mekanisme *progressive disclosure* (agen memuat `name` dan `description` di awal sesi, lalu membaca `SKILL.md` lengkap hanya saat relevan).
+* `skills/`: Seluruh skill global yang aktif melalui mekanisme *progressive disclosure*.
+* `overrides/descriptions.json`: Sumber kebenaran (*lock*) untuk `description` frontmatter kustom hasil disambiguasi agar tidak hilang saat update.
+* `scripts/`: Skrip utilitas zero-dependency (Python stdlib & PowerShell) untuk proteksi update dan pencatatan frekuensi pemakaian skill.
+* `usage/`: Log pemakaian per perangkat (`<DEVICE_NAME>.jsonl`, append-only) agar sinkronisasi Git antar perangkat bebas *merge conflict*.
 * `.skill-lock.json`: File pelacakan lokal milik `npx skills` (diabaikan oleh Git melalui `.gitignore`).
 
-## Daftar Skill Terpasang (21 Skill)
+## Daftar Skill Terpasang
 
 ### 1. Matematika & Akademik (6)
 *Dipasang manual (di luar `.skill-lock.json`).*
@@ -28,12 +39,12 @@ Repositori pusat untuk menyimpan dan menyinkronkan *agent skills* lintas perangk
 | `bibtex-hygiene` | Kalaris Labs (manual) | Linting, deduplikasi, normalisasi kapitalisasi akronim, dan pembersihan `.bib` | Disambiguasi (`citation-verification`, `literature-check`) |
 | `citation-verification` | Kalaris Labs (manual) | Verifikasi eksistensi DOI/sitasi via Crossref, DataCite, OpenAlex, arXiv & Retraction Watch | Disambiguasi (`bibtex-hygiene`, `literature-check`) |
 
-### 2. UI & Frontend Design (2)
+### 2. UI & Frontend Design (1 di repo, 1 opsional lokal)
 
-| Skill | Sumber (`npx skills`) | Fokus Utama | Kustomisasi Trigger |
+| Skill | Sumber (`npx skills`) | Status di Repo | Fokus Utama |
 | :--- | :--- | :--- | :--- |
-| `impeccable` | `pbakaus/impeccable` | Skill default utama untuk UI/UX web app, dashboard, komponen, redesign, dan audit | Disambiguasi terhadap `design-taste-frontend` & `antislop` |
-| `design-taste-frontend` | `Leonxlnx/taste-skill` | Pembuatan website *greenfield* berarahan seni (landing page/portofolio dari nol) | Disambiguasi terhadap `impeccable` & `antislop` |
+| `impeccable` | `pbakaus/impeccable` | Di-track Git | Skill default utama untuk UI/UX web app, dashboard, komponen, redesign, dan audit |
+| `design-taste-frontend` | `Leonxlnx/taste-skill` | Diabaikan (`.gitignore`) | Pembuatan website *greenfield* dari nol (~3.500+ file aset; install lokal saja saat butuh) |
 
 ### 3. Antislop Guardrail Suite (7)
 *Dipasang dari `miqdadbadjuber/anti-slop` via `npx skills`.*
@@ -65,7 +76,35 @@ Repositori pusat untuk menyimpan dan menyinkronkan *agent skills* lintas perangk
 | :--- | :--- | :--- | :--- |
 | `find-skills` | `vercel-labs/skills` (`npx skills`) | Mencari dan memasang skill baru dari ekosistem *agent skills* | Bawaan |
 
-## Pemeliharaan & Sinkronisasi
+## Pemeliharaan & Utilitas
+
+### Update Skill Tanpa Kehilangan Kustomisasi `description`
+Gunakan skrip wrapper berikut alih-alih menjalankan `npx skills update` sendirian:
+
+```powershell
+& "$HOME\.agents\scripts\update-skills.ps1"
+```
+
+Atau jalankan secara terpisah:
+
+```powershell
+python "$HOME\.agents\scripts\sync_overrides.py" snapshot
+python "$HOME\.agents\scripts\sync_overrides.py" check
+python "$HOME\.agents\scripts\sync_overrides.py" apply
+```
+
+* `snapshot`: Menyimpan `description` saat ini dari semua `SKILL.md` ke `overrides/descriptions.json` (jalankan setelah kamu sengaja mengubah deskripsi).
+* `check`: Mendeteksi apakah ada `description` yang tertimpa update hulu.
+* `apply`: Mengembalikan `description` dari `overrides/descriptions.json` ke masing-masing `SKILL.md` tanpa mengubah isi panduan terbarunya.
+
+### Pelacakan Frekuensi Pemakaian Skill (Multi-Device)
+Setiap perangkat hanya menulis ke filenya sendiri di `usage/<HOSTNAME>.jsonl` sehingga aman di-`git pull` dan `git push` tanpa konflik:
+
+```powershell
+python "$HOME\.agents\scripts\track_skill.py" log proof-audit --source antigravity
+python "$HOME\.agents\scripts\track_skill.py" report
+python "$HOME\.agents\scripts\track_skill.py" report --days 30
+```
 
 ### Sinkronisasi di Perangkat Baru
 ```powershell
@@ -80,15 +119,3 @@ git remote add origin <URL_REPO_GITHUB>
 git fetch origin
 git checkout -f main
 ```
-
-### Memperbarui Skill Tanpa Kehilangan Kustomisasi
-Sebagian besar `description` di *frontmatter* `SKILL.md` telah dimodifikasi agar tidak terjadi *false trigger*. Jika menjalankan pembaruan dari repo hulu (misalnya lewat `npx skills update`), **selalu periksa perubahan terlebih dahulu**:
-
-```powershell
-git -C "$HOME\.agents" diff -- "skills/*/SKILL.md"
-```
-
-Gunakan `git checkout -p` atau kembalikan bagian `description` jika pembaruan hulu menimpa aturan disambiguasi lokal.
-
-### Catatan Ukuran Repositori
-Folder `skills/design-taste-frontend/` menyumbang porsi file terbesar di repositori ini (~3.500+ file aset dan skrip). Jika suatu saat proses `clone`/`pull` terasa berat dan skill ini jarang dipakai, pertimbangkan untuk mengeluarkannya dari pelacakan Git dan menginstalnya secara lokal hanya saat dibutuhkan.
