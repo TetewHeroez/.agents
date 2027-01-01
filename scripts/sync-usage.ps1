@@ -19,15 +19,31 @@ function Write-Info {
 
 function Invoke-GitLines {
     param([string[]]$GitArgs)
-    $Output = @(& git -C $RootDir @GitArgs)
-    if ($LASTEXITCODE -ne 0) {
-        throw "git $($GitArgs -join ' ') failed (exit $LASTEXITCODE)."
+    $PrevPref = $ErrorActionPreference
+    $ErrorActionPreference = "Continue"
+    try {
+        $Output = @(& git -C $RootDir @GitArgs)
+        $Code = $LASTEXITCODE
+    } finally {
+        $ErrorActionPreference = $PrevPref
+    }
+    if ($Code -ne 0) {
+        throw "git $($GitArgs -join ' ') failed (exit $Code)."
     }
     return @(
         $Output |
             Where-Object { $null -ne $_ -and $_.ToString().Trim() -ne "" } |
             ForEach-Object { $_.ToString().Trim() }
     )
+}
+
+function Invoke-GitScalar {
+    param([string[]]$GitArgs)
+    $Lines = @(Invoke-GitLines -GitArgs $GitArgs)
+    if ($Lines.Count -eq 0) {
+        return ""
+    }
+    return [string]$Lines[0]
 }
 
 function Invoke-GitRun {
@@ -55,21 +71,20 @@ function Invoke-GitRun {
 
 $TargetBranch = $Branch.Trim()
 if (-not $TargetBranch) {
-    $BranchLines = Invoke-GitLines -GitArgs @("rev-parse", "--abbrev-ref", "HEAD")
-    if ($BranchLines.Count -eq 0 -or $BranchLines[0] -eq "HEAD") {
+    $TargetBranch = Invoke-GitScalar -GitArgs @("rev-parse", "--abbrev-ref", "HEAD")
+    if (-not $TargetBranch -or $TargetBranch -eq "HEAD") {
         throw "Detached HEAD detected. Pass -Branch explicitly or checkout a branch first."
     }
-    $TargetBranch = $BranchLines[0]
 }
 
-$StagedAll = Invoke-GitLines -GitArgs @("diff", "--cached", "--name-only")
+$StagedAll = @(Invoke-GitLines -GitArgs @("diff", "--cached", "--name-only"))
 $UnrelatedStaged = @($StagedAll | Where-Object { $_ -notmatch '^usage/[^/]+\.jsonl$' })
 if ($UnrelatedStaged.Count -gt 0) {
     throw ("Unrelated staged files found: " + ($UnrelatedStaged -join ", "))
 }
 
-$PendingUsage = Invoke-GitLines -GitArgs @("ls-files", "--others", "--modified", "--exclude-standard", "--", "usage/*.jsonl")
-$PendingUsage = @($PendingUsage | Where-Object { $_ -match '^usage/[^/]+\.jsonl$' })
+$PendingAll = @(Invoke-GitLines -GitArgs @("ls-files", "--others", "--modified", "--exclude-standard", "--", "usage"))
+$PendingUsage = @($PendingAll | Where-Object { $_ -match '^usage/[^/]+\.jsonl$' })
 $StagedUsage = @($StagedAll | Where-Object { $_ -match '^usage/[^/]+\.jsonl$' })
 
 $RawDevice = if ($Device.Trim()) {
@@ -123,8 +138,8 @@ if ($RebaseCode -ne 0) {
 }
 
 if (-not $NoPush) {
-    $AheadLines = Invoke-GitLines -GitArgs @("rev-list", "--count", "$Remote/$TargetBranch..HEAD")
-    $AheadCount = if ($AheadLines.Count -gt 0) { [int]$AheadLines[0] } else { 0 }
+    $AheadText = Invoke-GitScalar -GitArgs @("rev-list", "--count", "$Remote/$TargetBranch..HEAD")
+    $AheadCount = if ($AheadText) { [int]$AheadText } else { 0 }
     if ($AheadCount -gt 0) {
         [void](Invoke-GitRun -GitArgs @("push", $Remote, $TargetBranch))
         Write-Info "Pushed $AheadCount commit(s) to $Remote/$TargetBranch."
