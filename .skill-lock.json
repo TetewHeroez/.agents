@@ -143,6 +143,46 @@
       "sourceUrl": "https://github.com/pbakaus/impeccable.git",
       "updatedAt": "2026-12-29T16:11:05.770Z"
     },
+    "manim-composer": {
+      "commit": "cef045011722d285692e3381d12d4d637da56e18",
+      "installedAt": "2027-01-01T13:51:13.681Z",
+      "skillFolderHash": "134e1413eda79ef0a894c3407cc0805aa802a342",
+      "skillPath": "skills/manim-composer/SKILL.md",
+      "source": "adithya-s-k/manim_skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/adithya-s-k/manim_skill.git",
+      "updatedAt": "2027-01-01T13:51:13.681Z"
+    },
+    "manim-skill": {
+      "commit": "a0048d9e265499038f34a9aa58ff16d306b5034c",
+      "installedAt": "2027-01-01T14:40:01.215Z",
+      "skillFolderHash": "0b3febd6f2e786933b90e47e1c8164169ec4d303",
+      "skillPath": "skills/manim-skill/SKILL.md",
+      "source": "Yusuke710/manim-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/Yusuke710/manim-skill.git",
+      "updatedAt": "2027-01-01T14:40:01.215Z"
+    },
+    "manimce-best-practices": {
+      "commit": "cef045011722d285692e3381d12d4d637da56e18",
+      "installedAt": "2027-01-01T13:51:13.681Z",
+      "skillFolderHash": "12f05bc0b33394aa665dea9720e32ebb9b9dda92",
+      "skillPath": "skills/manimce-best-practices/SKILL.md",
+      "source": "adithya-s-k/manim_skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/adithya-s-k/manim_skill.git",
+      "updatedAt": "2027-01-01T13:51:13.681Z"
+    },
+    "manimgl-best-practices": {
+      "commit": "cef045011722d285692e3381d12d4d637da56e18",
+      "installedAt": "2027-01-01T13:51:13.681Z",
+      "skillFolderHash": "8497011ae59d39933701c10529059cac6d8c7802",
+      "skillPath": "skills/manimgl-best-practices/SKILL.md",
+      "source": "adithya-s-k/manim_skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/adithya-s-k/manim_skill.git",
+      "updatedAt": "2027-01-01T13:51:13.681Z"
+    },
     "no-ai-slop": {
       "commit": "000650b156983f5159695b441477f4e63b25dc85",
       "installedAt": "2026-12-29T16:10:31.120Z",
