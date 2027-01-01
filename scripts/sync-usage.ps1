@@ -56,17 +56,21 @@ function Invoke-GitRun {
     try {
         if ($Quiet) {
             & git -C $RootDir @GitArgs *> $null
+            $Code = $LASTEXITCODE
         } else {
-            & git -C $RootDir @GitArgs
+            $Output = & git -C $RootDir @GitArgs
+            $Code = $LASTEXITCODE
+            if ($null -ne $Output) {
+                $Output | Out-Host
+            }
         }
-        $Code = $LASTEXITCODE
     } finally {
         $ErrorActionPreference = $PrevPref
     }
     if (-not $AllowNonZero -and $Code -ne 0) {
         throw "git $($GitArgs -join ' ') failed (exit $Code)."
     }
-    return $Code
+    return [int]$Code
 }
 
 $TargetBranch = $Branch.Trim()
